@@ -156,7 +156,7 @@ class MultiHeadAttention(GroupedQueryAttention):
 
 
 # ---------------------------------------------------------------------------
-# 3. Multi-Head Latent Attention (MLA — DeepSeek-V2 / V3 / R1)
+# 3. Multi-Head Latent Attention (MLA: DeepSeek-V2 / V3 / R1)
 # ---------------------------------------------------------------------------
 
 class MultiHeadLatentAttention(nn.Module):
@@ -171,7 +171,7 @@ class MultiHeadLatentAttention(nn.Module):
 
     KV cache per token per layer: (d_c + d_R) elements.
     At DeepSeek-V3 dimensions (d_c=512, d_R=64), that is 576 elements/token
-    versus 16,384 elements/token for 64-head MHA (d_head=128) — a 96.5% reduction.
+    versus 16,384 elements/token for 64-head MHA (d_head=128), a 96.5% reduction.
 
     During decode, W_UK can be absorbed into Q_C and W_UV into W_O so that
     attention runs directly against cached c_KV without expanding K or V in HBM.
@@ -335,7 +335,7 @@ class GatedDeltaNetLayer(nn.Module):
         S_t = alpha_t * S_{t-1} + beta_t * (v_t - alpha_t * S_{t-1} k_t) k_t^T
         o_t = S_t^T q_t
 
-    State size is O(H * d_k * d_v) — completely independent of sequence length T.
+    State size is O(H * d_k * d_v), completely independent of sequence length T.
     """
 
     def __init__(self, d_model: int, n_heads: int, head_dim: int = 128):

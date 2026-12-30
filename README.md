@@ -12,7 +12,7 @@ Code is organized by workspace and article/topic subfolder:
 
 For example:
 
-- `linux/<post-slug>/` — companion code and benchmarks for [hub.slatekb.com/linux](https://hub.slatekb.com/linux)
+- `linux/<post-slug>/`: companion code and benchmarks for [hub.slatekb.com/linux](https://hub.slatekb.com/linux)
 
 Each subfolder is self-contained with its own build/run instructions and README.
 
@@ -26,4 +26,4 @@ claude mcp add --transport http linux https://hub.slatekb.com/linux/mcp
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

@@ -4,13 +4,13 @@ Companion PyTorch code for [Modern LLM Attention from Scratch: MHA, GQA, MLA, an
 
 ## Files
 
-- `attention_variants.py` — Clean, single-file PyTorch implementations of:
+- `attention_variants.py`: Clean, single-file PyTorch implementations of:
   - `MultiHeadAttention` (MHA)
   - `GroupedQueryAttention` (GQA with optional QK-Norm)
   - `MultiHeadLatentAttention` (DeepSeek-style MLA with decoupled RoPE, implementing both explicit `forward_standard` and inference-time weight-absorbed `forward_absorbed`)
   - `GatedDeltaNetLayer` (fixed-state delta-rule linear recurrence for 3:1 hybrid transformers)
   - `ModelKVSpec` (exact KV-cache memory calculator)
-- `bench_kv_attention.py` — Correctness verification (prefill + incremental decode equivalence and MLA weight-absorption exactness), 70B-class KV-cache scaling table, and single-layer `bfloat16` CUDA decode latency benchmark.
+- `bench_kv_attention.py`: Correctness verification (prefill + incremental decode equivalence and MLA weight-absorption exactness), 70B-class KV-cache scaling table, and single-layer `bfloat16` CUDA decode latency benchmark.
 
 ## Run
 

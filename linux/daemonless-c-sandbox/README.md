@@ -1,4 +1,4 @@
-# nscage — Daemonless Linux Sandbox & Syscall Auditor in C11
+# nscage: Daemonless Linux Sandbox & Syscall Auditor in C11
 
 Companion code for the article on [hub.slatekb.com/linux](https://hub.slatekb.com/linux): isolating Linux services and untrusted workloads directly with modern kernel primitives (`clone3`, `open_tree`/`mount_setattr`/`move_mount`, `pivot_root`, `proc` `subset=pid`, Landlock ABI 8, seccomp-bpf, and delegated cgroups v2) without a root daemon.
 
@@ -10,9 +10,9 @@ make
 
 Builds three zero-dependency C11 binaries (`-O2 -Wall -Wextra -Werror`):
 
-- `nscage` (~39 KiB) — unprivileged daemonless sandbox runtime
-- `nstrace` (~21 KiB) — `ptrace`-based syscall auditor that composes outside `nscage` and emits JSONL alerts for host-recon and loopback-control probes
-- `test_escape` (~17 KiB) — 25-check adversarial isolation probe run inside `nscage`
+- `nscage` (~39 KiB): unprivileged daemonless sandbox runtime
+- `nstrace` (~21 KiB): `ptrace`-based syscall auditor that composes outside `nscage` and emits JSONL alerts for host-recon and loopback-control probes
+- `test_escape` (~17 KiB): 25-check adversarial isolation probe run inside `nscage`
 
 ## Ubuntu 24.04+ / 26.04+ AppArmor Profile
 
