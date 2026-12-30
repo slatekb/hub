@@ -1,5 +1,5 @@
-nscage
-nstrace
-test_escape
+/nscage
+/nstrace
+/test_escape
 *.o
 *.jsonl

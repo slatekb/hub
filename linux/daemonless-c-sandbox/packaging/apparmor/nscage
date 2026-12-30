@@ -1,0 +1,17 @@
+# AppArmor profile for nscage on Ubuntu 24.04+ / 26.04+ where
+# kernel.apparmor_restrict_unprivileged_userns=1 is enabled.
+# Same idiom used by Ubuntu's own /etc/apparmor.d/crun and /etc/apparmor.d/runc.
+#
+# Install once:
+#   sudo install -m 0755 nscage /usr/local/bin/nscage
+#   sudo install -m 0644 packaging/apparmor/nscage /etc/apparmor.d/nscage
+#   sudo apparmor_parser -r /etc/apparmor.d/nscage
+
+abi <abi/5.0>,
+include <tunables/global>
+
+profile nscage /usr/local/bin/nscage flags=(unconfined) {
+  userns,
+  @{exec_path} mr,
+  include if exists <local/nscage>
+}
